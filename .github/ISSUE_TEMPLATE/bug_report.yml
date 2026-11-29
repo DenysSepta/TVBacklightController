@@ -1,0 +1,70 @@
+name: Bug report
+description: Report a reproducible problem with TV Backlight Controller.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the README and troubleshooting guide first. Remove serial numbers, private network details, and other sensitive information from logs before posting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the exact steps needed to reproduce the issue.
+      placeholder: |
+        1. Enable the TV Backlight Accessibility service.
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV manufacturer and exact model
+      placeholder: e.g. Xiaomi TV model
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android TV / Google TV version and firmware
+      placeholder: Android version, build number, firmware version
+    validations:
+      required: true
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: What is not working?
+      options:
+        - Remote buttons are not detected
+        - Overlay does not appear or update
+        - Overlay changes but physical backlight does not
+        - Displayed percentage does not match the TV
+        - Service stops after sleep or reboot
+        - Other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Relevant logs and diagnostics
+      description: Include relevant output from adb logcat -s TVBACKLIGHT. Redact private information.
+      render: text
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the README and troubleshooting guide.
+          required: true
+        - label: I removed private information from this report.
+          required: true
